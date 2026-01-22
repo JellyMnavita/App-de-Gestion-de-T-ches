@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Todo</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Application Todo</h1>
+            <p class="subtitle">Gestion de vos tâches</p>
+        </header>
+
+        <!-- Formulaire d'ajout -->
+        <section class="add-todo-section">
+            <h2>Ajouter une nouvelle tâche</h2>
+            <form id="addTodoForm" class="todo-form">
+                <div class="form-group">
+                    <label for="titre">Titre *</label>
+                    <input type="text" id="titre" name="titre" required placeholder="Ex: Faire les courses">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="3" placeholder="Détails de la tâche..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Ajouter la tâche</button>
+            </form>
+        </section>
+
+        <!-- Liste des todos -->
+        <section class="todos-section">
+            <h2>Mes Tâches (<span id="todoCount">0</span>)</h2>
+            
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <p>Aucune tâche pour le moment</p>
+                <p class="empty-hint">Ajoutez votre première tâche ci-dessus !</p>
+            </div>
+            
+            <div id="todosList" class="todos-list">
+                <!-- Les todos seront chargés ici via JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal pour modifier -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Modifier la tâche</h2>
+            <form id="editTodoForm" class="todo-form">
+                <input type="hidden" id="editId" name="id">
+                <div class="form-group">
+                    <label for="editTitre">Titre *</label>
+                    <input type="text" id="editTitre" name="titre" required>
+                </div>
+                <div class="form-group">
+                    <label for="editDescription">Description</label>
+                    <textarea id="editDescription" name="description" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/todo.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        // Initialiser l'application
+        const todoManager = new TodoManager();
+        const todoUI = new TodoUI(todoManager);
+    </script>
+</body>
+</html>
